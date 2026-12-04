@@ -1,8 +1,6 @@
-# 🖥️ Advanced Diagnostics — PC & Notebook
-
 > *Ultra-lightweight, native Windows hardware diagnostics & telemetry tool — built in modern C++17 with Direct2D/GDI hybrid rendering and ShawarmaUI.*
 
-**Advanced Diagnostics** is a portable, single-executable hardware inspection and system telemetry utility for Windows desktops and laptops (including WinPE / Safe Mode environments), engineered for instant startup, real-time monitoring, and clean `.TXT` / clipboard reporting.
+**Worick B. — Advanced Diagnostics for PC & Notebook** is a portable, single-executable hardware inspection and system telemetry utility for Windows desktops and laptops (including WinPE / Safe Mode environments), engineered for instant startup, real-time monitoring, and clean `.TXT` / clipboard reporting.
 
 ---
 
