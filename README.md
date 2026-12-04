@@ -37,4 +37,4 @@ g++ -Os -pipe -msse4.2 -fno-math-errno -fno-trapping-math -fno-rtti -ffunction-s
 
 * **Language:** Modern C++17 (`std::filesystem`, `std::array`, `std::vector` — zero C-style arrays)
 * **Windows Hardware APIs:** SMBIOS (`GetSystemFirmwareTable`), PDH Performance Counters, DXGI, WMI/ACPI, S.M.A.R.T. IOCTL, and Power Status APIs
-* **Graphics & UI:** [ShawarmaUI](https://github.com) (Single-header C++17 GUI library with ClearType Direct2D + Win32 GDI fallback)
+* **Graphics & UI:** [ShawarmaUI](https://github.com/worick-b/ShawarmaUI) (Single-header C++17 GUI library with ClearType Direct2D + Win32 GDI fallback)
