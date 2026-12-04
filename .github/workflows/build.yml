@@ -1,15 +1,24 @@
-name: Build Windows Executable (ShawarmaUI)
+name: Build & Auto-Publish Release
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-windows:
+  build-and-release:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Diagnostic Repository
         uses: actions/checkout@v4
+
+      - name: Checkout ShawarmaUI Library
+        uses: actions/checkout@v4
+        with:
+          repository: worick-b/ShawarmaUI
+          path: deps/ShawarmaUI
 
       - name: Setup MSYS2 (MinGW-w64)
         uses: msys2/setup-msys2@v2
@@ -32,13 +41,16 @@ jobs:
             -ffunction-sections -fdata-sections -Wall -Wextra \
             -Wno-unused-function -Wno-attributes -Wno-cast-function-type \
             -Wno-ignored-qualifiers -s -std=c++17 \
+            -Ideps/ShawarmaUI/include \
             main.cpp resource.o -o "Worick B. Diagnostic.exe" \
             -Wl,--gc-sections -lgdi32 -lmsimg32 -ldwmapi -lshell32 \
             -ldxgi -lpdh -lsetupapi -lwbemuuid -lole32 -loleaut32 \
             -luuid -lcomdlg32 -ladvapi32 -mwindows -static
 
-      - name: Upload Build Artifact
-        uses: actions/upload-artifact@v4
+      - name: Publish to Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: Worick-B-Diagnostic-Windows
-          path: Worick B. Diagnostic.exe
+          tag_name: latest
+          name: Latest Build
+          files: Worick B. Diagnostic.exe
+          make_latest: true
