@@ -4,19 +4,19 @@
 ---
 
 ## ✨ Key Features
-- **Real-Time Telemetry (`Summary`):** 
-- **CPU & System:** Processor model, clock speed (`MHz`), logical cores, real-time CPU load bar, hostname, and system uptime. 
-- **GPU:** Dedicated/integrated graphics adapter name, VRAM capacity (`MB`), and live 3D engine utilization (`%`). 
-- **Memory (RAM):** Available vs. total physical memory (`GB`) and live usage indicator. 
-- **Battery Health:** Real charge percentage, charging/discharging state, design vs. full-charged capacity (`mWh`), and calculated wear level (`%`) — with automatic desktop detection.
-- **Motherboard & UEFI Firmware (`Board & BIOS`):** Direct SMBIOS hardware table inspection for motherboard manufacturer, model, serial number, BIOS vendor, version, and build date.
-- **Storage & Physical Health (`Disks`):** Drive capacity breakdown (`GB` free / total) across mounted volumes and physical **S.M.A.R.T.** health status check for Disk 0.
-- **Thermal & Sensor Monitoring (`Sensors`):** ACPI / WMI thermal zone temperature readout (`°C`) with live thermal load bar and status diagnostics.
-- **One-Click Reporting & Adaptive UI:** 
-- Copy complete hardware specs to the clipboard (**`Copy Summary`**) or export a formatted report (**`Export .TXT`**). 
-- Automatic window height adaptation (`AutoResizeWindowHeight`) per tab, dynamic load-colored progress bars, and 5 built-in themes (`Teal Gold`, `Neon Red`, `Cyber ​​Purple`, `Rose Gold`, `Light Clean`) persisted in the Windows Registry.
-- **WinPE & Safe Mode Ready:** Uses **ShawarmaUI's** dynamic Direct2D/ClearType backend with automatic Win32 GDI fallback, running cleanly even without GPU drivers installed.
-- **It's:** `A personal project, don't expect a dev master blaster (12" Version)`.
+* **Real-Time Telemetry (`Summary`):** 
+* **CPU & System:** Processor model, clock speed (`MHz`), logical cores, real-time CPU load bar, hostname, and system uptime. 
+* **GPU:** Dedicated/integrated graphics adapter name, VRAM capacity (`MB`), and live 3D engine utilization (`%`). 
+* **Memory (RAM):** Available vs. total physical memory (`GB`) and live usage indicator. 
+* **Battery Health:** Real charge percentage, charging/discharging state, design vs. full-charged capacity (`mWh`), and calculated wear level (`%`) — with automatic desktop detection.
+* **Motherboard & UEFI Firmware (`Board & BIOS`):** Direct SMBIOS hardware table inspection for motherboard manufacturer, model, serial number, BIOS vendor, version, and build date.
+* **Storage & Physical Health (`Disks`):** Drive capacity breakdown (`GB` free / total) across mounted volumes and physical **S.M.A.R.T.** health status check for Disk 0.
+* **Thermal & Sensor Monitoring (`Sensors`):** ACPI / WMI thermal zone temperature readout (`°C`) with live thermal load bar and status diagnostics.
+* **One-Click Reporting & Adaptive UI:** 
+* Copy complete hardware specs to the clipboard (**`Copy Summary`**) or export a formatted report (**`Export .TXT`**). 
+* Automatic window height adaptation (`AutoResizeWindowHeight`) per tab, dynamic load-colored progress bars, and 5 built-in themes (`Teal Gold`, `Neon Red`, `Cyber ​​Purple`, `Rose Gold`, `Light Clean`) persisted in the Windows Registry.
+* **WinPE & Safe Mode Ready:** Uses **ShawarmaUI's** dynamic Direct2D/ClearType backend with automatic Win32 GDI fallback, running cleanly even without GPU drivers installed.
+* **It's:** `A personal project, don't expect a dev master blaster (12" Version)`.
 ---
 
 ## 🚀 Building (MinGW-w64 / GCC C++17)
