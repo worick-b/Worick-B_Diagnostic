@@ -1,4 +1,4 @@
-### `Worick B. — Advanced Diagnostics for PC & Notebook`
+### `~'Cause you're a natural; A beating heart of stone`
 
 | Worick B. — Diagnostics for PC & Notebook |
 | :--- |
