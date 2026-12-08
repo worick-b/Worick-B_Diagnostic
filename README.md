@@ -1,8 +1,8 @@
 ### `~'Cause you're a natural; A beating heart of stone`
 
-| Worick B. — Diagnostics for PC & Notebook |
+| Worick B. — Diagnostics for PC & Laptops |
 | :--- |
-| A lightweight, single-executable hardware inspection utility for Windows desktops and laptops (including WinPE / Safe Mode environments), engineered for instant startup, real-time monitoring, and clean `.TXT` / clipboard reporting. |
+| A lightweight, single-executable hardware inspection utility (including WinPE / Safe Mode environments), engineered for instant startup, real-time monitoring, and clean `.TXT` / clipboard reporting. |
 
 ## ✨ Key Features
 
