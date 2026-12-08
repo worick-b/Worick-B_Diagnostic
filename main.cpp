@@ -1,4 +1,4 @@
-#include "ShawarmaUI.h"
+#include "KiraThorneUI.h"
 #include "hardware.h"
 
 #include <commdlg.h>
@@ -12,7 +12,7 @@
 #include <string_view>
 
 static DadosDiagnostico dadosPC;
-static ShawarmaUI::Context g_ui;
+static KTUI::Context g_ui;
 static int abaAtual = 0;
 static bool abrirDialogoExportar = false;
 
@@ -22,7 +22,7 @@ static bool abrirDialogoExportar = false;
     return ss.str();
 }
 
-[[nodiscard]] static ShawarmaUI::Color LoadColor(const ShawarmaUI::Context& ui, double pct) noexcept {
+[[nodiscard]] static KTUI::Color LoadColor(const KTUI::Context& ui, double pct) noexcept {
     if (pct >= 85.0) return ui.style.danger;
     if (pct >= 60.0) return ui.style.warning;
     return ui.style.success;
@@ -69,7 +69,7 @@ static bool abrirDialogoExportar = false;
 }
 
 static void CopiarTextoClipboard(HWND hwnd, std::string_view utf8) {
-    std::wstring wide = ShawarmaUI::Context::Utf8ToWide(utf8);
+    std::wstring wide = KTUI::Context::Utf8ToWide(utf8);
     if (wide.empty()) return;
     if (OpenClipboard(hwnd)) {
         EmptyClipboard();
@@ -118,8 +118,8 @@ static void ExportarRelatorioDialog(HWND hwnd, const DadosDiagnostico& d) {
     g_ui.Toast("Relatorio .TXT salvo com sucesso!", g_ui.style.success);
 }
 
-static void RenderUI(ShawarmaUI::Context& ui) {
-    ShawarmaUI::Color accentCol = ui.style.accent;
+static void RenderUI(KTUI::Context& ui) {
+    KTUI::Color accentCol = ui.style.accent;
 
     int availLogicalW = static_cast<int>(ui.GetAvailWidth() / ui.dpiScale);
     int themeBtnW = 145;
@@ -166,7 +166,7 @@ static void RenderUI(ShawarmaUI::Context& ui) {
             } else {
                 std::string batPctStr = std::to_string(dadosPC.cargaPorcento) + "%";
                 ui.Text("Status: " + std::string(dadosPC.carregando ? "Conectado na tomada" : "Descarregando"));
-                ShawarmaUI::Color batCol = (dadosPC.cargaPorcento <= 20 && !dadosPC.carregando) ? ui.style.danger : ui.style.success;
+                KTUI::Color batCol = (dadosPC.cargaPorcento <= 20 && !dadosPC.carregando) ? ui.style.danger : ui.style.success;
                 ui.ProgressBar(static_cast<float>(dadosPC.cargaPorcento / 100.0), -1, 16, batCol, batPctStr);
 
                 ui.KeyValue("Capacidade", std::to_string(dadosPC.capAtualMWh) + " / " +
@@ -234,7 +234,7 @@ static void RenderUI(ShawarmaUI::Context& ui) {
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int) {
     HICON customIcon = LoadIconW(hInstance, MAKEINTRESOURCEW(1));
-    g_ui.ApplyTheme(ShawarmaUI::Theme::TealGold);
+    g_ui.ApplyTheme(KTUI::Theme::SilverFang);
     g_ui.EnableThemePersistence(L"DiagnosticoHardware");
 
     if (!g_ui.Create("Diagnostico Avancado - PC & Notebook", 560, 480, customIcon)) {
