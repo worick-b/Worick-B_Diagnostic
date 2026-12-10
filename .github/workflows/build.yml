@@ -4,10 +4,14 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  build-and-release:
+  build-diagnostic:
     runs-on: windows-latest
 
     steps:
@@ -24,7 +28,7 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          update: true
+          update: false
           install: >-
             mingw-w64-ucrt-x86_64-gcc
             mingw-w64-ucrt-x86_64-binutils
@@ -47,10 +51,40 @@ jobs:
             -ldxgi -lpdh -lsetupapi -lwbemuuid -lole32 -loleaut32 \
             -luuid -lcomdlg32 -ladvapi32 -mwindows -static
 
+      - name: Upload do artefato
+        uses: actions/upload-artifact@v6
+        with:
+          name: diagnostic-win64
+          path: Worick-B.Diagnostic.exe
+          retention-days: 7
+
+  publish-release:
+    needs: build-diagnostic
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - name: Baixar artefato
+        uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+
+      - name: Gerar checksum SHA256
+        run: sha256sum Worick-B.Diagnostic.exe > sha256sums.txt
+
+      - name: Gerar comprovante de origem (Attestation)
+        uses: actions/attest@v4
+        with:
+          subject-path: 'Worick-B.Diagnostic.exe'
+
       - name: Publish to Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: Latest Build
-          files: Worick-B.Diagnostic.exe
           make_latest: true
+          files: |
+            Worick-B.Diagnostic.exe
+            sha256sums.txt
