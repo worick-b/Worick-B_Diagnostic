@@ -1,4 +1,4 @@
-name: Build & Auto-Publish Release
+name: Build Diagnostic
 
 on:
   workflow_dispatch:
@@ -12,22 +12,22 @@ jobs:
 
     steps:
       - name: Checkout Diagnostic Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Checkout ShawarmaUI Library
-        uses: actions/checkout@v4
+      - name: Checkout KiraThorneUI Library
+        uses: actions/checkout@v6
         with:
-          repository: worick-b/ShawarmaUI
-          path: deps/ShawarmaUI
+          repository: worick-b/KiraThorneUI
+          path: deps/KiraThorneUI
 
-      - name: Setup MSYS2 (MinGW-w64)
+      - name: Setup MSYS2 (UCRT64)
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-binutils
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-binutils
 
       - name: Compile Resource (windres)
         shell: msys2 {0}
@@ -41,16 +41,16 @@ jobs:
             -ffunction-sections -fdata-sections -Wall -Wextra \
             -Wno-unused-function -Wno-attributes -Wno-cast-function-type \
             -Wno-ignored-qualifiers -s -std=c++17 \
-            -Ideps/ShawarmaUI/include \
-            main.cpp resource.o -o "Worick B. Diagnostic.exe" \
+            -Ideps/KiraThorneUI/include \
+            main.cpp resource.o -o "Worick-B.Diagnostic.exe" \
             -Wl,--gc-sections -lgdi32 -lmsimg32 -ldwmapi -lshell32 \
             -ldxgi -lpdh -lsetupapi -lwbemuuid -lole32 -loleaut32 \
             -luuid -lcomdlg32 -ladvapi32 -mwindows -static
 
       - name: Publish to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: latest
           name: Latest Build
-          files: Worick B. Diagnostic.exe
+          files: Worick-B.Diagnostic.exe
           make_latest: true
